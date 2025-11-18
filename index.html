@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rise & Shine — Motivational Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent1:#7c3aed; --accent2:#06b6d4;
+      --glass: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{background:linear-gradient(180deg,#071021 0%, #0b2030 100%);color:#e6eef6;line-height:1.45}
+    .container{max-width:1100px;margin:40px auto;padding:24px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:grid;place-items:center;font-weight:800;color:white}
+    .brand h1{font-size:18px;margin:0}
+    .nav{display:flex;gap:12px;align-items:center}
+    .btn{background:var(--glass);border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:10px;color:var(--muted);cursor:pointer}
+    .btn.primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;border:none}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .hero-left h2{font-size:40px;margin:0 0 12px 0;line-height:1.02}
+    .hero-left p{color:var(--muted);margin:0 0 18px 0}
+    .hero-cta{display:flex;gap:12px}
+
+    /* Card */
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 20px rgba(2,6,23,0.6)}
+
+    /* Quote box */
+    .quote{display:flex;flex-direction:column;gap:14px}
+    .quote-text{font-size:20px;font-weight:600}
+    .quote-author{color:var(--muted);font-size:14px}
+    .controls{display:flex;gap:8px}
+
+    /* Grid / features */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+    .feature{padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent);} 
+    .feature h3{margin:6px 0 0 0}
+
+    /* Footer */
+    footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* small screens */
+    @media (max-width:920px){
+      .hero{grid-template-columns:1fr;}
+      .features{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:560px){
+      .features{grid-template-columns:1fr}
+      .logo{width:44px;height:44px}
+      .hero-left h2{font-size:28px}
+    }
+
+    /* subtle animation */
+    .float{animation:float 6s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+
+    /* theme toggle */
+    .toggle{display:inline-flex;align-items:center;gap:8px;padding:6px;border-radius:999px;background:rgba(255,255,255,0.02)}
+    .tiny{font-size:12px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo float">RS</div>
+        <div>
+          <h1>Rise &amp; Shine</h1>
+          <div class="tiny">Daily motivation, action plans, micro-habits</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <div class="toggle" id="themeToggle" role="button" tabindex="0">✨ <div class="tiny">Dark</div></div>
+        <button class="btn">About</button>
+        <button class="btn primary" id="startBtn">Get motivated</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-left">
+        <h2>Find one spark today — take one small step, and the rest will follow.</h2>
+        <p>Short, actionable prompts, rotating quotes, and a simple plan to turn intention into habit. Start with 5 minutes — build momentum every day.</p>
+        <div class="hero-cta">
+          <button class="btn primary" id="dailyBtn">Get today's prompt</button>
+          <button class="btn" id="inspireBtn">Shuffle quote</button>
+        </div>
+
+        <div class="features">
+          <div class="feature card">
+            <strong>Micro tasks</strong>
+            <h3>5-minute actions</h3>
+            <p class="tiny">Small actions compound — pick one and do it now.</p>
+          </div>
+          <div class="feature card">
+            <strong>Track</strong>
+            <h3>Daily streaks</h3>
+            <p class="tiny">Celebrate small wins to build consistency.</p>
+          </div>
+          <div class="feature card">
+            <strong>Reflect</strong>
+            <h3>Evening rewind</h3>
+            <p class="tiny">Short notes to learn what worked and what didn't.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card">
+        <div style="display:flex;justify-content:space-between;align-items:start;gap:12px">
+          <div>
+            <div class="tiny">Quote of the moment</div>
+            <div class="quote">
+              <div class="quote-text" id="quoteText">"Your limitation — it's only your imagination."</div>
+              <div class="quote-author" id="quoteAuthor">— Unknown</div>
+              <div class="controls">
+                <button class="btn" id="copyQuote">Copy</button>
+                <button class="btn" id="saveQuote">Save</button>
+                <button class="btn primary" id="useQuote">Use as mantra</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.04);margin:14px 0">
+
+        <div>
+          <div class="tiny">Today's micro-prompt</div>
+          <div style="margin-top:8px;font-weight:700" id="dailyPrompt">Write down one thing you can do in 5 minutes that moves a project forward — then do it.</div>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <input id="taskInput" placeholder="Type your 5-minute task" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit">
+            <button class="btn primary" id="saveTask">Done</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      Built with intention • Press "Get today's prompt" to start • Want changes? Tell me what vibe you want.
+    </footer>
+  </div>
+
+  <script>
+    // Quotes library
+    const quotes = [
+      {t: "Your limitation — it's only your imagination.", a: 'Unknown'},
+      {t: "Dream big. Start small. Act now.", a: 'Unknown'},
+      {t: "Do something today that your future self will thank you for.", a: 'Sean Patrick Flanery'},
+      {t: "Small daily improvements are the key to staggering long-term results.", a: 'James Clear'},
+      {t: "Focus on being productive instead of busy.", a: 'Tim Ferriss'},
+      {t: "The secret of getting ahead is getting started.", a: 'Mark Twain'}
+    ];
+
+    function pickRandom(){
+      return quotes[Math.floor(Math.random()*quotes.length)];
+    }
+
+    const quoteText = document.getElementById('quoteText');
+    const quoteAuthor = document.getElementById('quoteAuthor');
+    const inspireBtn = document.getElementById('inspireBtn');
+    const dailyBtn = document.getElementById('dailyBtn');
+    const startBtn = document.getElementById('startBtn');
+    const copyBtn = document.getElementById('copyQuote');
+
+    function showQuote(q){
+      quoteText.textContent = '"'+q.t+'"';
+      quoteAuthor.textContent = '— '+q.a;
+    }
+
+    inspireBtn.addEventListener('click',()=>showQuote(pickRandom()));
+    document.getElementById('startBtn').addEventListener('click',()=>{
+      alert('Nice! Start with 5 minutes — close your tabs, set a timer, and begin.');
+    });
+
+    dailyBtn.addEventListener('click',()=>{
+      const promptOptions = [
+        'Write a 60-second outline of your next task and begin the first sentence.',
+        'Clear one small item in your inbox — archive or reply to one message.',
+        'Do a 5-minute tidy of your workspace to clear mental friction.',
+        'Sketch a tiny wireframe or list for a new idea for 5 minutes.'
+      ];
+      const p = promptOptions[Math.floor(Math.random()*promptOptions.length)];
+      document.getElementById('dailyPrompt').textContent = p;
+    });
+
+    copyBtn.addEventListener('click',async ()=>{
+      try{
+        await navigator.clipboard.writeText(quoteText.textContent + ' ' + quoteAuthor.textContent);
+        copyBtn.textContent = 'Copied!';
+        setTimeout(()=>copyBtn.textContent='Copy',1500);
+      }catch(e){
+        alert('Copy failed — select and copy manually.');
+      }
+    });
+
+    // Save task locally
+    document.getElementById('saveTask').addEventListener('click',()=>{
+      const val = document.getElementById('taskInput').value.trim();
+      if(!val) return alert('Type a small task first.');
+      const tasks = JSON.parse(localStorage.getItem('rs_tasks')||'[]');
+      tasks.push({text:val,when:new Date().toISOString()});
+      localStorage.setItem('rs_tasks',JSON.stringify(tasks));
+      document.getElementById('taskInput').value='';
+      alert('Nice — saved to your local list!');
+    });
+
+    // initial
+    showQuote(pickRandom());
+  </script>
+</body>
+</html>
+
